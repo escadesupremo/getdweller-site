@@ -3,225 +3,139 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Dweller — the VQL workbench that lives on your Vault page</title>
-<meta name="description" content="Query, explore and safely edit your Veeva Vault data with VQL — right on the Vault page. Autocomplete that knows your vault, every page of results, straight to Excel. Nothing leaves your browser." />
-<link rel="icon" href="img/icon.png" />
-<!-- Open Graph -->
-<meta property="og:title" content="Dweller — the VQL workbench that lives on your Vault page" />
-<meta property="og:description" content="No new tab. No second login. No Postman. A VQL workbench for Veeva Vault admins and consultants." />
+<title>Dweller: a VQL workbench for Veeva Vault (Chrome extension)</title>
+<meta name="description" content="Free Chrome extension for Veeva Vault admins. Write VQL with autocomplete from your own vault, see every page of results and export to Excel, right on the Vault page. Nothing leaves your browser." />
+<link rel="canonical" href="https://getdweller.app/" />
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/img/icon16.png" />
+<link rel="apple-touch-icon" href="/img/icon128.png" />
+<meta name="theme-color" content="#eae7dd" />
+<!-- Social previews -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://getdweller.app" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<style>
-:root{
-  --bg:#eae7dd;--ink:#16150f;--ink2:#211f18;--sec:#4a4636;--hint:#63604f;--faint:#9c9787;
-  --card:#fdfcf8;--line:#dad6c6;--line2:#cfcbbc;--deep:#efece1;
-  --gold:#c08a2e;--gold-deep:#7a5510;--gold-bg:#fbf3e1;--gold-br:#a9741f;--gold-hi:#d6a64a;
-  --green:#2f7d4f;
-  --maxw:1120px;
+<meta property="og:site_name" content="Dweller" />
+<meta property="og:url" content="https://getdweller.app/" />
+<meta property="og:title" content="Dweller: the VQL workbench that lives on your Vault page" />
+<meta property="og:description" content="No new tab. No second login. No Postman. A free Chrome extension for Veeva Vault admins and consultants." />
+<meta property="og:image" content="https://getdweller.app/img/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Dweller: the VQL workbench that lives on your Vault page" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/css/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Dweller",
+  "url": "https://getdweller.app/",
+  "description": "A VQL workbench for Veeva Vault that opens on the Vault page: autocomplete from the vault's own data model, every page of results, Excel export, document counts by type and product, read-only by default.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Google Chrome",
+  "image": "https://getdweller.app/img/og.png",
+  "installUrl": "__STORE_URL__",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.02;text-wrap:balance;margin:0}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(5vw,20px)}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
-.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:16px;border-radius:11px;padding:13px 20px;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:transform .08s ease, background .15s ease}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--gold);color:#241a06;border-color:var(--gold-br);box-shadow:0 2px 0 #8a5f12}
-.btn.primary:hover{background:var(--gold-hi)}
-.btn.ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--gold);color:var(--gold-deep)}
-.btn svg{width:17px;height:17px}
-
-/* ---- nav ---- */
-.nav{position:sticky;top:0;z-index:40;background:rgba(234,231,221,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .row{display:flex;align-items:center;gap:16px;padding:12px 0}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;font-size:23px;text-decoration:none;color:var(--ink)}
-.vmark{width:30px;height:30px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#e2b25c,#c08a2e);display:grid;place-items:center}
-.vmark img{width:100%;height:100%;object-fit:cover}
-.nav .grow{flex:1}
-.nav .links{display:flex;gap:4px;align-items:center}
-.nav .links a.text{padding:8px 12px;text-decoration:none;color:var(--sec);font-weight:600;font-size:15px;border-radius:8px}
-.nav .links a.text:hover{color:var(--ink);background:var(--deep)}
-@media(max-width:720px){.nav .links a.text{display:none}}
-
-/* ---- hero ---- */
-.hero{padding:clamp(40px,7vw,86px) 0 40px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:44px;align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}}
-.hero h1{font-size:clamp(44px,6.4vw,76px);line-height:.98;margin:16px 0 0;letter-spacing:-.01em}
-.hero h1 .g{color:var(--gold-deep)}
-.hero .sub{font-size:20px;color:var(--sec);max-width:50ch;margin:20px 0 0}
-.hero .cta{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 14px}
-.hero .trust{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:14px;color:var(--hint)}
-.hero .trust b{color:var(--ink)}
-.hero .trust .dot{color:var(--gold)}
-.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(22,21,15,.32), 0 8px 20px -10px rgba(22,21,15,.2)}
-.shot .chrome{display:flex;align-items:center;gap:7px;padding:10px 13px;background:#2a2720}
-.shot .chrome i{width:11px;height:11px;border-radius:50%;background:#55503f}
-.shot img{width:100%;display:block}
-
-/* ---- logos / trust strip ---- */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#efece2}
-.strip .row{display:flex;flex-wrap:wrap;gap:16px 44px;justify-content:center;padding:22px 0;text-align:center}
-.strip .stat{min-width:120px}
-.strip .n{font-family:"Barlow Condensed";font-weight:700;font-size:26px;color:var(--gold-deep)}
-.strip .l{font-size:13.5px;color:var(--hint)}
-
-/* ---- section ---- */
-section.feature{padding:clamp(48px,7vw,84px) 0}
-.feat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:44px;align-items:center}
-.feat-grid.rev{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
-.feat-grid.rev .copy{order:2}
-@media(max-width:860px){.feat-grid,.feat-grid.rev{grid-template-columns:1fr;gap:26px}.feat-grid.rev .copy{order:0}}
-.copy h2{font-size:clamp(30px,4vw,44px);margin:12px 0 0}
-.copy p{font-size:17.5px;color:var(--sec);margin:16px 0 0;max-width:46ch}
-.copy ul{margin:16px 0 0;padding:0;list-style:none}
-.copy li{display:flex;gap:10px;align-items:flex-start;margin:9px 0;color:var(--sec);font-size:16px}
-.copy li svg{width:18px;height:18px;flex-shrink:0;color:var(--green);margin-top:3px}
-
-/* ---- safety band ---- */
-.safety{background:var(--ink2);color:#efe8d7}
-.safety .wrap{padding:clamp(44px,6vw,72px) max(5vw,20px)}
-.safety h2{font-size:clamp(30px,4vw,44px);color:#fff}
-.safety .lead{color:#c6bca3;font-size:18px;max-width:60ch;margin:14px 0 26px}
-.safety .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:820px){.safety .cards{grid-template-columns:1fr}}
-.safety .scard{background:#2a2720;border:1px solid #413c2e;border-radius:14px;padding:20px}
-.safety .scard .ic{width:34px;height:34px;border-radius:9px;background:#3a3317;border:1px solid #5a4a1e;display:grid;place-items:center;color:#e2b25c}
-.safety .scard .ic svg{width:18px;height:18px}
-.safety .scard h3{font-size:20px;margin:12px 0 4px;color:#f2ead7}
-.safety .scard p{margin:0;color:#b7ae98;font-size:14.5px}
-
-/* ---- signup ---- */
-.signup .wrap{padding:clamp(44px,6vw,80px) max(5vw,20px)}
-.signup .box{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:clamp(28px,5vw,48px);text-align:center;box-shadow:0 20px 50px -24px rgba(22,21,15,.25)}
-.signup h2{font-size:clamp(30px,4.4vw,46px)}
-.signup p{color:var(--sec);font-size:18px;max-width:52ch;margin:12px auto 24px}
-.signup form{display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
-.signup input{flex:1;min-width:220px;border:1px solid var(--line2);background:#fff;border-radius:11px;padding:13px 16px;font:inherit;font-size:16px;color:var(--ink)}
-.signup input:focus{outline:2px solid rgba(192,138,46,.3);outline-offset:1px;border-color:var(--gold)}
-.signup .fine{font-size:13px;color:var(--faint);margin-top:14px}
-.signup .ok{display:none;color:var(--green);font-weight:600;margin-top:16px}
-
-/* ---- faq ---- */
-.faq{padding:clamp(40px,6vw,72px) 0}
-.faq h2{font-size:clamp(28px,3.6vw,40px);text-align:center;margin-bottom:10px}
-.qa{max-width:760px;margin:22px auto 0}
-.qa details{border-bottom:1px solid var(--line);padding:6px 0}
-.qa summary{cursor:pointer;list-style:none;padding:14px 4px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary .chev{color:var(--gold);transition:transform .15s}
-.qa details[open] summary .chev{transform:rotate(90deg)}
-.qa .a{padding:0 4px 16px;color:var(--sec);font-size:16px;max-width:66ch}
-
-/* ---- footer ---- */
-footer{border-top:1px solid var(--line);background:#efece2}
-footer .wrap{padding:34px max(5vw,20px) 44px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
-footer .brand{font-size:20px}
-footer .grow{flex:1}
-footer .disc{font-size:13px;color:var(--faint);max-width:60ch}
-footer a.text{color:var(--sec);text-decoration:none;font-weight:600;font-size:14px}
-footer a.text:hover{color:var(--gold-deep)}
-.cap{font-family:"IBM Plex Mono";font-size:12px;color:var(--faint);text-align:center;margin-top:10px}
-</style>
+</script>
 </head>
 <body>
 
-<!-- NAV -->
 <header class="nav">
   <div class="wrap row">
-    <a class="brand" href="#top"><span class="vmark"><img src="img/icon.png" alt="" /></span> Dweller</a>
+    <a class="brand" href="/"><img src="/img/icon128.png" alt="" width="32" height="32" /> Dweller</a>
     <span class="grow"></span>
-    <nav class="links">
+    <nav class="links" aria-label="Main">
       <a class="text" href="#features">Features</a>
-      <a class="text" href="#safety">Privacy</a>
+      <a class="text" href="#safety">Safety</a>
+      <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
       <a class="text" href="#faq">FAQ</a>
-      <!-- TODO: set the Chrome Web Store URL once published -->
-      <a class="btn primary" href="#install" data-install>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Add to Chrome
-      </a>
+      <a class="btn primary small" href="__STORE_URL__">Add to Chrome</a>
     </nav>
   </div>
 </header>
 
-<a id="top"></a>
-
-<!-- HERO -->
+<main>
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">For Veeva Vault admins &amp; consultants</span>
+      <span class="eyebrow">Free Chrome extension for Veeva Vault admins</span>
       <h1>No new tab.<br>No second login.<br><span class="g">No Postman.</span></h1>
-      <p class="sub">The VQL workbench that lives on your Vault page. Query, explore and safely edit your data with autocomplete that knows your vault — every page of results, straight to Excel.</p>
+      <p class="sub">Dweller is a VQL workbench that opens right on your Vault page. Autocomplete that knows your vault, every page of results, and Excel exports with record names instead of IDs.</p>
       <div class="cta">
-        <a class="btn primary" href="#install" data-install>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Add to Chrome — free
+        <a class="btn primary" href="__STORE_URL__">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Add to Chrome. It's free
         </a>
-        <a class="btn ghost" href="#cheatsheet">Get the VQL cheat sheet →</a>
+        <a class="btn ghost" href="#tour">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Watch the tour
+        </a>
       </div>
-      <div class="trust">
-        <span><span class="dot">●</span> <b>Nothing leaves your browser</b></span>
-        <span>No account</span>
-        <span>Open source</span>
-        <span>265&nbsp;KB</span>
-      </div>
+      <ul class="trust">
+        <li><span class="dot">●</span> <b>Nothing leaves your browser</b></li>
+        <li>No account</li>
+        <li>Read-only by default</li>
+        <li>Source on GitHub</li>
+      </ul>
     </div>
     <div class="shot">
       <div class="chrome"><i></i><i></i><i></i></div>
-      <img src="img/12-panel-on-the-page.png" alt="The Dweller panel open on a Veeva Vault page, running a VQL query with results" width="1280" height="800" />
+      <img src="/img/hero-panel.webp" alt="The Dweller panel open on a Veeva Vault page: a VQL query for approved documents and its results" width="1400" height="1145" fetchpriority="high" />
     </div>
   </div>
 </section>
 
-<!-- STRIP -->
 <div class="strip">
   <div class="wrap row">
     <div class="stat"><div class="n">1 click</div><div class="l">from any Vault page</div></div>
-    <div class="stat"><div class="n">Every page</div><div class="l">of results → Excel</div></div>
-    <div class="stat"><div class="n">Type → Product</div><div class="l">document counts, drilled</div></div>
-    <div class="stat"><div class="n">Read-only</div><div class="l">by default</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">data sent anywhere</div></div>
+    <div class="stat"><div class="n">Every page</div><div class="l">of results, to Excel</div></div>
+    <div class="stat"><div class="n">Names, not IDs</div><div class="l">in tables and exports</div></div>
+    <div class="stat"><div class="n">Read-only</div><div class="l">until you arm editing</div></div>
+    <div class="stat"><div class="n">0 servers</div><div class="l">between you and Vault</div></div>
   </div>
 </div>
 
-<!-- FEATURES -->
-<a id="features"></a>
+<section class="tour" id="tour">
+  <div class="wrap">
+    <span class="eyebrow">The tour</span>
+    <h2>Forty seconds, start to finish</h2>
+    <p>From a query on the Vault page to picklist values and a document type's user fields. No sound needed.</p>
+    <div class="shot">
+      <video controls muted playsinline preload="none" poster="/video/tour-poster.webp" width="1920" height="1080" aria-label="Dweller product tour, 39 seconds, captions in the video">
+        <source src="/video/dweller-tour.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
 
-<section class="feature">
+<section class="feature" id="features">
   <div class="wrap feat-grid">
     <div class="copy">
       <span class="eyebrow">Write faster</span>
       <h2>Autocomplete that knows your vault</h2>
-      <p>Objects, fields, relationships, child subqueries and VQL functions — suggested as you type, pulled from your vault's own data model.</p>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> INSERT helpers for WHERE, CONTAINS, LIKE and date ranges</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Full-text FIND across every field and the document content</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Query history and named, reusable saved queries</li>
+      <p>Objects, fields, relationships, child subqueries and VQL functions, suggested as you type from your vault's own data model, custom fields included.</p>
+      <ul class="checks">
+        <li>INSERT helpers for WHERE, AND, =, CONTAINS, LIKE and the last 30, 90 or 365 days</li>
+        <li>FIND full-text search across fields and document content, from one pill</li>
+        <li>Query history, plus named saved queries on <kbd>Ctrl S</kbd> and <kbd>Ctrl O</kbd></li>
       </ul>
     </div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="img/02-autocomplete.png" alt="VQL autocomplete suggesting fields mid-query" width="1280" height="800" /></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/autocomplete.webp" alt="VQL autocomplete suggesting product fields, a lookup relationship and the TONAME function mid-query" width="1400" height="791" loading="lazy" /></div>
   </div>
 </section>
 
-<section class="feature" style="background:#efece2;border-block:1px solid var(--line)">
+<section class="feature alt">
   <div class="wrap feat-grid rev">
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="img/01-results-and-row-inspector.png" alt="Query results with a row inspector and Names/Labels toggle" width="1280" height="800" /></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/results.webp" alt="Query results with a subquery column and the selected row open in a side drawer" width="1600" height="942" loading="lazy" /></div>
     <div class="copy">
       <span class="eyebrow">Read clearly</span>
-      <h2>See all of your results</h2>
-      <p>Every page is fetched for you. Flip picklist values between field names and labels in one click, open a row to inspect it, and take it anywhere.</p>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Names ⇄ Labels, a row inspector, column chooser and filter</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Related records from subqueries, inline</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Export to CSV or Excel, or copy as JSON</li>
+      <h2>Every row, readable</h2>
+      <p>Dweller fetches every page of results for you. Reference fields show record names instead of IDs, picklists flip between names and labels, and a row drawer shows the whole record.</p>
+      <ul class="checks">
+        <li>Excel-style filters on every column header</li>
+        <li>Related records from subqueries, inline</li>
+        <li>Export to Excel, formatted and sized. Names by default, <kbd>Shift</kbd>+click for IDs</li>
       </ul>
     </div>
   </div>
@@ -231,118 +145,133 @@ footer a.text:hover{color:var(--gold-deep)}
   <div class="wrap feat-grid">
     <div class="copy">
       <span class="eyebrow">Understand any vault</span>
-      <h2>Document counts, drilled</h2>
-      <p>See how many documents sit in each type — then open it to break the count down by subtype and classification, or pivot the whole view to count by product.</p>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Type → Subtype → Classification, counted on demand</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Group by Product to see where documents really live</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Every field, with the most-filled first</li>
+      <h2>Document types, counted and opened up</h2>
+      <p>See how many documents sit in each type, drill into subtypes and classifications, or count by product. Open a type to see its layout fields, every picklist value, and which fields people fill in.</p>
+      <ul class="checks">
+        <li>Type → Subtype → Classification counts, or grouped by product</li>
+        <li>Picklist values and referenced records, one click away</li>
+        <li><b>Query N fields</b> writes the query for a type's user-filled fields</li>
       </ul>
     </div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="img/08-document-counts-by-product.png" alt="Document counts grouped by product, drilling into types and subtypes" width="1280" height="800" /></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/doc-types.webp" alt="Document types with record counts, and the Promotional Piece type opened to its layout fields and Audience picklist values" width="1600" height="939" loading="lazy" /></div>
   </div>
 </section>
 
-<!-- SAFETY -->
-<a id="safety"></a>
-<section class="safety">
+<section class="safety" id="safety">
   <div class="wrap">
-    <span class="eyebrow" style="color:#e2b25c">Built for production</span>
-    <h2>Safe by default. Private by design.</h2>
-    <p class="lead">Dweller runs on the Vault session you already have, and it keeps everything on your machine. Editing is deliberate, and every write is confirmed before it happens.</p>
+    <div class="feat-grid">
+      <div class="copy">
+        <span class="eyebrow">Built for production</span>
+        <h2>Safe by default. Private by design.</h2>
+        <p class="lead">Dweller runs on the Vault session you already have and keeps everything on your machine. Editing is deliberate, and every write is confirmed before it happens.</p>
+      </div>
+      <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/save-confirm.webp" alt="The save confirmation dialog naming the vault, listing each change from old to new value, and asking for the vault name before a production save" width="1440" height="860" loading="lazy" /></div>
+    </div>
     <div class="cards">
       <div class="scard">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <h3>Read-only by default</h3>
-        <p>You can't change anything until you deliberately turn editing on — and it re-locks on reload.</p>
+        <p>Nothing can change until you deliberately arm editing, and it locks again when you reload.</p>
       </div>
       <div class="scard">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
         <h3>Every save is confirmed</h3>
-        <p>A dialog names the vault and lists every change — old → new — before a single record is written.</p>
+        <p>A dialog names the vault and lists each change, old → new. On a vault that doesn't look like a sandbox, you type its name first.</p>
       </div>
       <div class="scard">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div>
         <h3>Nothing leaves your browser</h3>
-        <p>No account, no backend, no analytics. Requests go only to the Vault you're signed in to. Open source.</p>
+        <p>No account, no backend, no analytics. Requests go only to the Vault you're signed in to. <a href="https://escadesupremo.github.io/dweller-extension/privacy.html">Privacy policy</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SIGNUP -->
-<a id="cheatsheet"></a>
-<section class="signup">
+<section class="more">
+  <div class="wrap">
+    <h2>And the small things that add up</h2>
+    <div class="grid">
+      <div class="tile"><h3>Query this record</h3><p>On a document or object record page, one click writes the query for that record.</p></div>
+      <div class="tile"><h3>A full-window workbench</h3><p>Expand the panel into its own tab with query tabs, a data model side panel and a row drawer.</p></div>
+      <div class="tile"><h3>Data model browser</h3><p>Fields, lookups and children of any object. Insert one field, or all of them at once.</p></div>
+      <div class="tile"><h3>Loads by itself</h3><p>The data model and document types fill in the background, slowly enough to respect Vault's API limits.</p></div>
+      <div class="tile"><h3>Knows what you can read</h3><p>Fields your account can't read, or that Vault won't query, stay out of autocomplete and out of "insert all fields".</p></div>
+      <div class="tile"><h3>Every vault you use</h3><p>Works on any vault you're signed in to. Cached metadata is kept per vault; saved queries go with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cheatsheet">
   <div class="wrap">
     <div class="box">
-      <span class="eyebrow">Free download</span>
-      <h2>Get the VQL cheat sheet</h2>
-      <p>One printable page — clauses, functions, FIND, subqueries, and the date &amp; paging rules. Plus a short monthly email on what shipped. No spam, unsubscribe anytime.</p>
-      <!-- TODO: replace action + method with your Kit (ConvertKit) / Buttondown embed form endpoint -->
-      <form id="signup-form" action="#" method="post" novalidate>
-        <input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required />
-        <button class="btn primary" type="submit">Send it to me</button>
-      </form>
-      <div class="ok" id="signup-ok">Thanks — check your inbox to confirm and grab the cheat sheet.</div>
-      <p class="fine">Double opt-in. We only use your email to send the cheat sheet and the monthly note.</p>
+      <div>
+        <span class="eyebrow">Free, no sign-up</span>
+        <h2>The VQL cheat sheet</h2>
+        <p>Everything on one page, to bookmark or print: clause order, operators, functions, date literals, FIND, subqueries, paging rules, and ready-to-run queries for everyday admin questions.</p>
+      </div>
+      <a class="btn primary" href="/vql-cheat-sheet/">Open the cheat sheet →</a>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<a id="faq"></a>
-<section class="faq">
+<section class="faq" id="faq">
   <div class="wrap">
     <h2>Questions</h2>
     <div class="qa">
       <details open>
         <summary>Is it affiliated with Veeva? <span class="chev">›</span></summary>
-        <div class="a">No. Dweller is an independent tool, not affiliated with, endorsed by or sponsored by Veeva Systems Inc. "Veeva" and "Vault" are trademarks of their respective owner. It simply works with the Vault session you already have.</div>
+        <div class="a">No. Dweller is an independent tool. It is not affiliated with, endorsed by or sponsored by Veeva Systems Inc. "Veeva" and "Vault" are trademarks of their respective owner. Dweller simply works with the Vault session you already have.</div>
       </details>
       <details>
         <summary>Does my data or session leave my machine? <span class="chev">›</span></summary>
-        <div class="a">No. Dweller reads your Vault session when it needs to and never stores or transmits it anywhere but your own Vault's API. There's no account, no backend and no analytics — everything it keeps (history, saved queries, cached metadata) stays in your browser.</div>
+        <div class="a">No. Dweller uses the Vault session you're signed in with and sends requests only to that vault's own API. There's no account, no backend and no analytics. What it keeps (history, saved queries, cached metadata) stays in your browser. The <a href="https://escadesupremo.github.io/dweller-extension/privacy.html">privacy policy</a> lists every item.</div>
       </details>
       <details>
         <summary>Can it accidentally change production data? <span class="chev">›</span></summary>
-        <div class="a">It's read-only by default. To edit, you deliberately arm editing, and every save opens a confirmation that names the vault and lists each change. On a production-looking vault it even asks you to type the vault name before writing.</div>
+        <div class="a">It's read-only by default. To edit, you deliberately arm editing, and every save opens a confirmation that names the vault and lists each change. On a vault that doesn't look like a sandbox, it also asks you to type the vault name before writing.</div>
+      </details>
+      <details>
+        <summary>What do I need to use it? <span class="chev">›</span></summary>
+        <div class="a">Chrome, and a Vault account that is allowed to use the Vault API. Dweller makes the same API calls you could make yourself, with your own permissions, so it only ever sees what your account can see.</div>
       </details>
       <details>
         <summary>Who is it for? <span class="chev">›</span></summary>
-        <div class="a">Veeva Vault admins, functional consultants and power users who have API access and look things up in Vault all day — the hundred small questions that today mean another tab, another login, or a Loader extract.</div>
+        <div class="a">Veeva Vault admins, functional consultants and power users who look things up in Vault all day: the hundred small questions that today mean another tab, another login, or a Loader extract.</div>
+      </details>
+      <details>
+        <summary>How much does it cost? <span class="chev">›</span></summary>
+        <div class="a">Nothing. Dweller is free, with no account and no trial.</div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section class="closing">
+  <div class="wrap">
+    <h2>Your next VQL query is one click away</h2>
+    <p>Add Dweller to Chrome, open any Vault page, and click the icon.</p>
+    <a class="btn primary" href="__STORE_URL__">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Add to Chrome. It's free
+    </a>
+  </div>
+</section>
+</main>
+
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="vmark"><img src="img/icon.png" alt="" /></span> Dweller</a>
-    <span class="grow"></span>
-    <a class="text" href="#features">Features</a>
-    <a class="text" href="#safety">Privacy</a>
-    <a class="text" href="#faq">FAQ</a>
-    <!-- TODO: link to your privacy policy + GitHub -->
-    <a class="text" href="#">GitHub</a>
+    <div class="row">
+      <a class="brand" href="/"><img src="/img/icon128.png" alt="" width="28" height="28" /> Dweller</a>
+      <span class="grow"></span>
+      <a class="text" href="__STORE_URL__">Chrome Web Store</a>
+      <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
+      <a class="text" href="https://escadesupremo.github.io/dweller-extension/privacy.html">Privacy policy</a>
+      <a class="text" href="https://github.com/escadesupremo/dweller-extension">GitHub</a>
+    </div>
+    <p class="disc">Dweller is an independent tool, not affiliated with, endorsed by or sponsored by Veeva Systems Inc. "Veeva" and "Vault" are trademarks of their respective owner. Screenshots show a fictional demo vault.</p>
+    <div class="cap">© 2026 Dweller · getdweller.app</div>
   </div>
-  <p class="disc wrap" style="padding-top:0">Dweller is an independent tool, not affiliated with, endorsed by or sponsored by Veeva Systems Inc. "Veeva" and "Vault" are trademarks of their respective owner.</p>
-  <div class="cap">© 2026 · getdweller.app</div>
 </footer>
 
-<script>
-// Smooth-scroll safety for the install anchor until the store URL is set.
-// TODO: replace '#install' links' href with your Chrome Web Store listing URL.
-document.querySelectorAll('[data-install]').forEach(a=>{
-  a.addEventListener('click',e=>{ if(a.getAttribute('href')==='#install'){ e.preventDefault(); document.getElementById('cheatsheet').scrollIntoView({behavior:'smooth'}); } });
-});
-
-// Demo form handler. Replace the form's action with your Kit/Buttondown endpoint
-// and this will submit to it; until then it just shows the thank-you state.
-document.getElementById('signup-form').addEventListener('submit',function(e){
-  var action=this.getAttribute('action');
-  if(!action || action==='#'){ e.preventDefault(); document.getElementById('signup-ok').style.display='block'; this.reset(); }
-});
-</script>
 </body>
 </html>
