@@ -50,8 +50,19 @@
       <a class="text" href="#safety">Safety</a>
       <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
       <a class="text" href="#faq">FAQ</a>
+      <a class="text" href="/about/">About</a>
       <a class="btn primary small" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Add to Chrome</a>
     </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="#features">Features</a>
+        <a href="#safety">Safety</a>
+        <a href="/vql-cheat-sheet/">VQL cheat sheet</a>
+        <a href="#faq">FAQ</a>
+        <a href="/about/">About</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -78,10 +89,11 @@
         <li>Read-only by default</li>
         <li>Source on GitHub</li>
       </ul>
+      <p class="mobile-note">On your phone? Dweller runs in Chrome on your computer. <button type="button" data-share>Send yourself the link</button></p>
     </div>
     <div class="shot">
       <div class="chrome"><i></i><i></i><i></i></div>
-      <img src="/img/hero-panel.webp" alt="The Dweller panel open on a Veeva Vault page: a VQL query for approved documents and its results" width="1400" height="1145" fetchpriority="high" />
+      <a class="zoom" href="/img/hero-panel.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/hero-panel.webp" alt="The Dweller panel open on a Veeva Vault page: a VQL query for approved documents and its results" width="1400" height="1145" fetchpriority="high" /></a>
     </div>
   </div>
 </section>
@@ -121,13 +133,13 @@
         <li>Query history, plus named saved queries on <kbd>Ctrl S</kbd> and <kbd>Ctrl O</kbd></li>
       </ul>
     </div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/autocomplete.webp" alt="VQL autocomplete suggesting product fields, a lookup relationship and the TONAME function mid-query" width="1400" height="791" loading="lazy" /></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/autocomplete.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/autocomplete.webp" alt="VQL autocomplete suggesting product fields, a lookup relationship and the TONAME function mid-query" width="1400" height="791" loading="lazy" /></a></div>
   </div>
 </section>
 
 <section class="feature alt">
   <div class="wrap feat-grid rev">
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/results.webp" alt="Query results with a subquery column and the selected row open in a side drawer" width="1600" height="942" loading="lazy" /></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/results.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/results.webp" alt="Query results with a subquery column and the selected row open in a side drawer" width="1600" height="942" loading="lazy" /></a></div>
     <div class="copy">
       <span class="eyebrow">Read clearly</span>
       <h2>Every row, readable</h2>
@@ -153,7 +165,7 @@
         <li><b>Query N fields</b> writes the query for a type's user-filled fields</li>
       </ul>
     </div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/doc-types.webp" alt="Document types with record counts, and the Promotional Piece type opened to its layout fields and Audience picklist values" width="1600" height="939" loading="lazy" /></div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/doc-types.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/doc-types.webp" alt="Document types with record counts, and the Promotional Piece type opened to its layout fields and Audience picklist values" width="1600" height="939" loading="lazy" /></a></div>
   </div>
 </section>
 
@@ -165,7 +177,7 @@
         <h2>Safe by default. Private by design.</h2>
         <p class="lead">Dweller runs on the Vault session you already have and keeps everything on your machine. Editing is deliberate, and every write is confirmed before it happens.</p>
       </div>
-      <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><img src="/img/save-confirm.webp" alt="The save confirmation dialog naming the vault, listing each change from old to new value, and asking for the vault name before a production save" width="1440" height="860" loading="lazy" /></div>
+      <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/save-confirm.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/save-confirm.webp" alt="The save confirmation dialog naming the vault, listing each change from old to new value, and asking for the vault name before a production save" width="1440" height="860" loading="lazy" /></a></div>
     </div>
     <div class="cards">
       <div class="scard">
@@ -238,6 +250,15 @@
         <summary>Who is it for? <span class="chev">›</span></summary>
         <div class="a">Veeva Vault admins, functional consultants and power users who look things up in Vault all day: the hundred small questions that today mean another tab, another login, or a Loader extract.</div>
       </details>
+      <details id="team-rollout">
+        <summary>Can we roll it out to our whole team? <span class="chev">›</span></summary>
+        <div class="a">
+          <p>Yes, with no clicks for your users. If your company manages Chrome, IT can force-install Dweller with Chrome's <code>ExtensionInstallForcelist</code> policy, using this value:</p>
+          <p><code>jmclbgkfoiaeojmdkhlmlbbmedjdkhng;https://clients2.google.com/service/update2/crx</code></p>
+          <p>In the Google Admin console, go to Devices → Chrome → Apps &amp; extensions → Users &amp; browsers, add the extension by its ID and set it to <b>Force install</b>. With Windows Group Policy or Intune, use "Configure the list of force-installed apps and extensions". On a Mac, set the same policy in a configuration profile.</p>
+          <p>Dweller then appears in everyone's Chrome and updates itself from the Chrome Web Store. Your users can't remove it, and there's nothing for them to set up: it works for anyone signed in to Vault.</p>
+        </div>
+      </details>
       <details>
         <summary>How much does it cost? <span class="chev">›</span></summary>
         <div class="a">Nothing. Dweller is free, with no account and no trial.</div>
@@ -265,6 +286,7 @@
       <span class="grow"></span>
       <a class="text" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Chrome Web Store</a>
       <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
+      <a class="text" href="/about/">About</a>
       <a class="text" href="https://escadesupremo.github.io/dweller-extension/privacy.html">Privacy policy</a>
       <a class="text" href="https://github.com/escadesupremo/dweller-extension">GitHub</a>
     </div>
@@ -273,5 +295,23 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var menu = document.querySelector('.menu');
+  if (!menu) return;
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.open = false; });
+})();
+</script>
+<script>
+document.querySelectorAll('[data-share]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var url = 'https://getdweller.app/';
+    if (navigator.share) { navigator.share({ title: 'Dweller', text: 'Dweller: a VQL workbench for Veeva Vault', url: url }).catch(function () {}); return; }
+    navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; });
+  });
+});
+</script>
 </body>
 </html>

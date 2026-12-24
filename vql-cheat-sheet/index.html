@@ -37,6 +37,21 @@
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sec);background:var(--card)}
 .toc a:hover{border-color:var(--gold);color:var(--gold-deep)}
+@media(max-width:760px){
+  .toc{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(5vw,20px));padding:0 max(5vw,20px) 4px;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc li{flex-shrink:0}
+  .toc a{white-space:nowrap}
+  .cs{columns:1}
+  .card{padding:16px 16px 14px}
+}
+@media(max-width:600px){
+  .card table,.card tbody,.card tr,.card td{display:block;width:auto}
+  .card thead{display:none}
+  .card tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  .card td{border:0;padding:2px 0}
+  .card td:first-child{white-space:normal}
+}
 .cs{columns:2 480px;column-gap:18px;padding:26px 0 10px}
 .card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;margin:0 0 18px;display:inline-block;width:100%}
 .card h2{font-size:26px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -98,8 +113,19 @@ td code{overflow-wrap:anywhere}
       <a class="text" href="/#features">Features</a>
       <a class="text" href="/vql-cheat-sheet/" aria-current="page">VQL cheat sheet</a>
       <a class="text" href="/#faq">FAQ</a>
+      <a class="text" href="/about/">About</a>
       <a class="btn primary small" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Add to Chrome</a>
     </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/vql-cheat-sheet/" aria-current="page">VQL cheat sheet</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/about/">About</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -370,6 +396,7 @@ td code{overflow-wrap:anywhere}
       <span class="grow"></span>
       <a class="text" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Chrome Web Store</a>
       <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
+      <a class="text" href="/about/">About</a>
       <a class="text" href="https://escadesupremo.github.io/dweller-extension/privacy.html">Privacy policy</a>
       <a class="text" href="https://github.com/escadesupremo/dweller-extension">GitHub</a>
     </div>
@@ -390,6 +417,15 @@ document.querySelectorAll('pre').forEach(function (pre) {
   });
   pre.appendChild(b);
 });
+</script>
+<script>
+(function () {
+  var menu = document.querySelector('.menu');
+  if (!menu) return;
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.open = false; });
+})();
 </script>
 </body>
 </html>
