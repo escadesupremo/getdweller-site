@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dweller — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Dweller Chrome extension. The extension has no backend and collects no data." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://getdweller.app/privacy/" />
+<style>
+  /* A plain page, like notes someone jotted down: one narrow column, system
+     fonts, a few hand-drawn marks. Self-contained on purpose: this page makes
+     no request to any third party, which is the same claim it makes on behalf
+     of the extension. No web fonts, no analytics, no embeds. */
+  :root {
+    --bg: #ffffff;
+    --text: #2f3437;
+    --muted: #6b7280;
+    --rule: #d1d5db;
+    --mark: #fff3a3;
+    --yes: #16803c;
+    --no: #b42318;
+    --code: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #191919;
+      --text: #e6e6e3;
+      --muted: #9b9b97;
+      --rule: #3a3a38;
+      --mark: #5c5418;
+      --yes: #5fc27e;
+      --no: #f08b7b;
+      --code: #2a2a28;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 24px 64px;
+  }
+  a { color: inherit; text-underline-offset: 3px; }
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .scribble { display: block; margin: 6px 0 0; color: var(--text); }
+  .meta { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  h2 {
+    margin: 44px 0 10px;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 650;
+  }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--code);
+    font: 14px ui-monospace, Consolas, monospace;
+  }
+  /* A highlighter stroke: a little short of the line height, a little tilted. */
+  mark {
+    color: inherit;
+    padding: 0 2px;
+    background: linear-gradient(100deg, transparent 0 2%, var(--mark) 3% 97%, transparent 98%) 0 60% / 100% 70% no-repeat;
+  }
+  /* The short version, in a loosely drawn box. */
+  .box {
+    position: relative;
+    margin: 36px 0 0;
+    padding: 20px 20px 14px;
+    border: 1.5px solid var(--text);
+    border-radius: 14px 18px 12px 20px;
+  }
+  .box-label {
+    position: absolute;
+    top: -13px;
+    left: 14px;
+    padding: 0 6px;
+    background: var(--bg);
+    font-size: 15px;
+    font-weight: 650;
+  }
+  /* Lists with a drawn tick or cross in front. */
+  .marks { list-style: none; padding: 0; }
+  .marks li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
+  .marks svg { flex-shrink: 0; margin-top: 4px; }
+  .yes { color: var(--yes); }
+  .no { color: var(--no); }
+  .aside { display: flex; gap: 10px; align-items: baseline; }
+  .aside-note { flex-shrink: 0; color: var(--muted); font-style: italic; }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer p { margin-bottom: 6px; }
+  @media (max-width: 520px) {
+    main { padding: 48px 18px 48px; }
+    h1 { font-size: 32px; }
+    .aside { flex-direction: column; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Privacy Policy</h1>
+  <svg class="scribble" width="230" height="12" viewBox="0 0 230 12" fill="none" aria-hidden="true">
+    <path d="M2 8c36-5 72-6 108-3s80 4 118-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+  </svg>
+  <p class="meta">Dweller · last edited 21 Nov 2026 · for version 1.0.0 and later · <a href="mailto:kristof.domokos.szabo@gmail.com">kristof.domokos.szabo@gmail.com</a></p>
+
+  <div class="box">
+    <span class="box-label">Summary</span>
+    <ul class="marks">
+      <li><svg class="yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 5 6 3-6 6.5-10.5 11-14"/></svg>
+        <span><mark>No data is collected and sent from Dweller.</mark> This extension contains no analytics, telemetry, tracking or advertising code.</span></li>
+      <li><svg class="yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 5 6 3-6 6.5-10.5 11-14"/></svg>
+        <span>Vault data goes to <mark>your Vault</mark>. Requests are made to the Vault you are signed in to, using your existing session information and authorizations.</span></li>
+      <li><svg class="yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 5 6 3-6 6.5-10.5 11-14"/></svg>
+        <span>Your session is <mark>not stored</mark>. It is read when needed and used only for requests to the connected Vault.</span></li>
+      <li><svg class="yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 5 6 3-6 6.5-10.5 11-14"/></svg>
+        <span><mark>No other site is contacted.</mark> Query results, document contents and field values remain in the browser.</span></li>
+    </ul>
+  </div>
+
+  <h2>Stored on Device</h2>
+  <p>The following information is held in Chrome's local extension storage on your device. <strong>No information is sent to any other devices.</strong></p>
+  <ul>
+    <li><strong>Vault domain information</strong>, for reconnecting to the same Vault</li>
+    <li><strong>Query history</strong>, to quickly access previously used queries</li>
+    <li><strong>Saved query tabs</strong>, for keeping the full-window editor's open queries between sessions; closing a tab deletes its query</li>
+    <li><strong>Cached Vault metadata and counts</strong>: object and document-type definitions, document counts per type, and how often each field is filled in (worked out from a small sample of records; only the percentages are kept), for browsing the data model (including the objects you opened recently), ranking fields and autocomplete without fetching them again</li>
+    <li><strong>Display settings</strong>: Field Names or Labels, the row Limit, panel layout and editor height</li>
+  </ul>
+  <p class="aside"><span class="aside-note">to delete it →</span>
+    <span><strong>Clear</strong> deletes query history; uninstalling removes all stored data.</span></p>
+
+  <h2>Vault Session Information</h2>
+  <p>The extension reads the Veeva Vault session cookie (<code>TK</code>) for the domain you are signed in to, and uses it to authenticate requests to that same Vault.</p>
+  <ul class="marks">
+    <li><svg class="no" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5c4 4.5 9 9.5 14 14M19 4.5C14 9 9.5 14 5 19.5"/></svg>
+      <span>Not sent to any other destination</span></li>
+    <li><svg class="no" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5c4 4.5 9 9.5 14 14M19 4.5C14 9 9.5 14 5 19.5"/></svg>
+      <span>Not stored by the extension</span></li>
+    <li><svg class="no" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5c4 4.5 9 9.5 14 14M19 4.5C14 9 9.5 14 5 19.5"/></svg>
+      <span>No cookie read from any other site</span></li>
+  </ul>
+  <p>Requests go only to the Vault you are signed in to. The extension contacts no other site and has no server of its own.</p>
+
+  <h2>Further Information</h2>
+  <p><strong>Children.</strong> The extension is a professional developer tool and is not directed at children.</p>
+  <p><strong>Changes.</strong> Material changes are published here with an updated date, alongside the release that introduces them.</p>
+  <p><strong>Contact.</strong> Kristof Domokos Szabo, <a href="mailto:kristof.domokos.szabo@gmail.com">kristof.domokos.szabo@gmail.com</a></p>
+
+  <footer>
+    <p>More about Dweller, and the free VQL cheat sheet: <a href="https://getdweller.app/">getdweller.app</a></p>
+    <p>Dweller is an independent tool. It is not affiliated with, endorsed by, or sponsored by Veeva Systems Inc. “Veeva” and “Vault” are trademarks of their respective owner.</p>
+  </footer>
+
+</main>
+</body>
+</html>
