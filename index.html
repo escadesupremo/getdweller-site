@@ -46,18 +46,12 @@
     <a class="brand" href="/"><img src="/img/icon128.png" alt="" width="32" height="32" /> Dweller</a>
     <span class="grow"></span>
     <nav class="links" aria-label="Main">
-      <a class="text" href="#safety">Safety</a>
-      <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
-      <a class="text" href="#faq">FAQ</a>
       <a class="text" href="/about/">About</a>
       <a class="btn primary small" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Add to Chrome</a>
     </nav>
     <details class="menu">
       <summary aria-label="Menu"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
       <nav class="menu-panel" aria-label="Menu">
-        <a href="#safety">Safety</a>
-        <a href="/vql-cheat-sheet/">VQL cheat sheet</a>
-        <a href="#faq">FAQ</a>
         <a href="/about/">About</a>
       </nav>
     </details>
@@ -119,36 +113,6 @@
   </div>
 </section>
 
-<section class="safety" id="safety">
-  <div class="wrap">
-    <div class="feat-grid">
-      <div class="copy">
-        <span class="eyebrow">Built for production</span>
-        <h2>Safe by default. Private by design.</h2>
-        <p class="lead">Dweller runs on the Vault session you already have and keeps everything on your machine. Editing is deliberate, and every write is confirmed before it happens.</p>
-      </div>
-      <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/save-confirm.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/save-confirm.webp" alt="The save confirmation dialog naming the vault, listing each change from old to new value, and asking for the vault name before a production save" width="1440" height="860" loading="lazy" /></a></div>
-    </div>
-    <div class="cards">
-      <div class="scard">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <h3>Read-only by default</h3>
-        <p>Nothing can change until you deliberately arm editing, and it locks again when you reload.</p>
-      </div>
-      <div class="scard">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
-        <h3>Every save is confirmed</h3>
-        <p>A dialog names the vault and lists each change, old → new. On a vault that doesn't look like a sandbox, you type its name first.</p>
-      </div>
-      <div class="scard">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div>
-        <h3>Nothing leaves your browser</h3>
-        <p>No account, no backend, no analytics. Requests go only to the Vault you're signed in to. <a href="/privacy/">Privacy policy</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="more">
   <div class="wrap">
     <h2>And the small things that add up</h2>
@@ -159,47 +123,6 @@
       <div class="tile"><h3>Loads by itself</h3><p>The data model and document types fill in the background, slowly enough to respect Vault's API limits.</p></div>
       <div class="tile"><h3>Knows what you can read</h3><p>Fields your account can't read, or that Vault won't query, stay out of autocomplete and out of "insert all fields".</p></div>
       <div class="tile"><h3>Every vault you use</h3><p>Works on any vault you're signed in to. Cached metadata is kept per vault; saved queries go with you.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <h2>Questions</h2>
-    <div class="qa">
-      <details open>
-        <summary>Is it affiliated with Veeva? <span class="chev">›</span></summary>
-        <div class="a">No. Dweller is an independent tool. It is not affiliated with, endorsed by or sponsored by Veeva Systems Inc. "Veeva" and "Vault" are trademarks of their respective owner. Dweller simply works with the Vault session you already have.</div>
-      </details>
-      <details>
-        <summary>Does my data or session leave my machine? <span class="chev">›</span></summary>
-        <div class="a">No. Dweller uses the Vault session you're signed in with and sends requests only to that vault's own API. There's no account, no backend and no analytics. What it keeps (history, saved queries, cached metadata) stays in your browser. The <a href="/privacy/">privacy policy</a> lists every item.</div>
-      </details>
-      <details>
-        <summary>Can it accidentally change production data? <span class="chev">›</span></summary>
-        <div class="a">It's read-only by default. To edit, you deliberately arm editing, and every save opens a confirmation that names the vault and lists each change. On a vault that doesn't look like a sandbox, it also asks you to type the vault name before writing.</div>
-      </details>
-      <details>
-        <summary>What do I need to use it? <span class="chev">›</span></summary>
-        <div class="a">Chrome, and a Vault account that is allowed to use the Vault API. Dweller makes the same API calls you could make yourself, with your own permissions, so it only ever sees what your account can see.</div>
-      </details>
-      <details>
-        <summary>Who is it for? <span class="chev">›</span></summary>
-        <div class="a">Veeva Vault admins, functional consultants and power users who look things up in Vault all day: the hundred small questions that today mean another tab, another login, or a Loader extract.</div>
-      </details>
-      <details id="team-rollout">
-        <summary>Can we roll it out to our whole team? <span class="chev">›</span></summary>
-        <div class="a">
-          <p>Yes, with no clicks for your users. If your company manages Chrome, IT can force-install Dweller with Chrome's <code>ExtensionInstallForcelist</code> policy, using this value:</p>
-          <p><code>jmclbgkfoiaeojmdkhlmlbbmedjdkhng;https://clients2.google.com/service/update2/crx</code></p>
-          <p>In the Google Admin console, go to Devices → Chrome → Apps &amp; extensions → Users &amp; browsers, add the extension by its ID and set it to <b>Force install</b>. With Windows Group Policy or Intune, use "Configure the list of force-installed apps and extensions". On a Mac, set the same policy in a configuration profile.</p>
-          <p>Dweller then appears in everyone's Chrome and updates itself from the Chrome Web Store. Your users can't remove it, and there's nothing for them to set up: it works for anyone signed in to Vault.</p>
-        </div>
-      </details>
-      <details>
-        <summary>How much does it cost? <span class="chev">›</span></summary>
-        <div class="a">Nothing. Dweller is free, with no account and no trial.</div>
-      </details>
     </div>
   </div>
 </section>
@@ -222,7 +145,6 @@
       <a class="brand" href="/"><img src="/img/icon128.png" alt="" width="28" height="28" /> Dweller</a>
       <span class="grow"></span>
       <a class="text" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Chrome Web Store</a>
-      <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
       <a class="text" href="/about/">About</a>
       <a class="text" href="/privacy/">Privacy policy</a>
       <a class="text" href="https://github.com/escadesupremo/dweller-extension">GitHub</a>
