@@ -46,7 +46,6 @@
     <a class="brand" href="/"><img src="/img/icon128.png" alt="" width="32" height="32" /> Dweller</a>
     <span class="grow"></span>
     <nav class="links" aria-label="Main">
-      <a class="text" href="#features">Features</a>
       <a class="text" href="#safety">Safety</a>
       <a class="text" href="/vql-cheat-sheet/">VQL cheat sheet</a>
       <a class="text" href="#faq">FAQ</a>
@@ -56,7 +55,6 @@
     <details class="menu">
       <summary aria-label="Menu"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
       <nav class="menu-panel" aria-label="Menu">
-        <a href="#features">Features</a>
         <a href="#safety">Safety</a>
         <a href="/vql-cheat-sheet/">VQL cheat sheet</a>
         <a href="#faq">FAQ</a>
@@ -121,54 +119,6 @@
   </div>
 </section>
 
-<section class="feature" id="features">
-  <div class="wrap feat-grid">
-    <div class="copy">
-      <span class="eyebrow">Write faster</span>
-      <h2>Autocomplete that knows your vault</h2>
-      <p>Objects, fields, relationships, child subqueries and VQL functions, suggested as you type from your vault's own data model, custom fields included.</p>
-      <ul class="checks">
-        <li>INSERT helpers for WHERE, AND, =, CONTAINS, LIKE and the last 30, 90 or 365 days</li>
-        <li>FIND full-text search across fields and document content, from one pill</li>
-        <li>Query history, plus named saved queries on <kbd>Ctrl S</kbd> and <kbd>Ctrl O</kbd></li>
-      </ul>
-    </div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/autocomplete.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/autocomplete.webp" alt="VQL autocomplete suggesting product fields, a lookup relationship and the TONAME function mid-query" width="1400" height="791" loading="lazy" /></a></div>
-  </div>
-</section>
-
-<section class="feature alt">
-  <div class="wrap feat-grid rev">
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/results.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/results.webp" alt="Query results with a subquery column and the selected row open in a side drawer" width="1600" height="942" loading="lazy" /></a></div>
-    <div class="copy">
-      <span class="eyebrow">Read clearly</span>
-      <h2>Every row, readable</h2>
-      <p>Dweller fetches every page of results for you. Reference fields show record names instead of IDs, picklists flip between names and labels, and a row drawer shows the whole record.</p>
-      <ul class="checks">
-        <li>Excel-style filters on every column header</li>
-        <li>Related records from subqueries, inline</li>
-        <li>Export to Excel, formatted and sized. Names by default, <kbd>Shift</kbd>+click for IDs</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="feature">
-  <div class="wrap feat-grid">
-    <div class="copy">
-      <span class="eyebrow">Understand any vault</span>
-      <h2>Document types, counted and opened up</h2>
-      <p>See how many documents sit in each type, drill into subtypes and classifications, or count by product. Open a type to see its layout fields, every picklist value, and which fields people fill in.</p>
-      <ul class="checks">
-        <li>Type → Subtype → Classification counts, or grouped by product</li>
-        <li>Picklist values and referenced records, one click away</li>
-        <li><b>Query N fields</b> writes the query for a type's user-filled fields</li>
-      </ul>
-    </div>
-    <div class="shot"><div class="chrome"><i></i><i></i><i></i></div><a class="zoom" href="/img/doc-types.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/doc-types.webp" alt="Document types with record counts, and the Promotional Piece type opened to its layout fields and Audience picklist values" width="1600" height="939" loading="lazy" /></a></div>
-  </div>
-</section>
-
 <section class="safety" id="safety">
   <div class="wrap">
     <div class="feat-grid">
@@ -209,19 +159,6 @@
       <div class="tile"><h3>Loads by itself</h3><p>The data model and document types fill in the background, slowly enough to respect Vault's API limits.</p></div>
       <div class="tile"><h3>Knows what you can read</h3><p>Fields your account can't read, or that Vault won't query, stay out of autocomplete and out of "insert all fields".</p></div>
       <div class="tile"><h3>Every vault you use</h3><p>Works on any vault you're signed in to. Cached metadata is kept per vault; saved queries go with you.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="cheatsheet">
-  <div class="wrap">
-    <div class="box">
-      <div>
-        <span class="eyebrow">Free, no sign-up</span>
-        <h2>The VQL cheat sheet</h2>
-        <p>Everything on one page, to bookmark or print: clause order, operators, functions, date literals, FIND, subqueries, paging rules, and ready-to-run queries for everyday admin questions.</p>
-      </div>
-      <a class="btn primary" href="/vql-cheat-sheet/">Open the cheat sheet →</a>
     </div>
   </div>
 </section>

@@ -68,7 +68,7 @@ kbd{background:var(--card);border:1px solid var(--line2);border-bottom-width:2px
 .mobile-note{display:none;margin:18px 0 0;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;font-size:15px;color:var(--sec);background:rgba(253,252,248,.6)}
 .mobile-note button{font:inherit;font-weight:600;color:var(--gold-deep);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media(max-width:760px){.mobile-note{display:block}}
-@media(max-width:520px){.hero .cta .btn,.closing .btn,.band .btn{width:100%;justify-content:center}}
+@media(max-width:520px){.hero .cta .btn,.closing .btn{width:100%;justify-content:center}}
 .trust b{color:var(--ink)}
 .trust .dot{color:var(--gold)}
 .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:var(--card);box-shadow:0 30px 60px -20px rgba(22,21,15,.32),0 8px 20px -10px rgba(22,21,15,.2)}
@@ -130,13 +130,6 @@ section.feature.alt{background:#efece2;border-block:1px solid var(--line)}
 .safety .scard h3{font-size:20px;margin:12px 0 4px;color:#f2ead7}
 .safety .scard p{margin:0;color:#b7ae98;font-size:14.5px}
 .safety a{color:#e2b25c}
-
-/* ---- cheat sheet band ---- */
-.band .wrap{padding:clamp(44px,6vw,80px) max(5vw,20px)}
-.band .box{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:clamp(28px,5vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;box-shadow:0 20px 50px -24px rgba(22,21,15,.25)}
-@media(max-width:760px){.band .box{grid-template-columns:1fr}}
-.band h2{font-size:clamp(30px,4.4vw,44px);margin-top:10px}
-.band p{color:var(--sec);font-size:17.5px;max-width:56ch;margin:10px 0 0}
 
 /* ---- faq ---- */
 .faq{padding:clamp(40px,6vw,72px) 0}
