@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/img/icon16.png" />
 <link rel="apple-touch-icon" href="/img/icon128.png" />
-<meta name="theme-color" content="#eae7dd" />
+<meta name="theme-color" content="#e3a72f" />
 <!-- Social previews -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Dweller" />
@@ -41,17 +41,22 @@
 </head>
 <body>
 
+<div class="top">
 <header class="nav">
   <div class="wrap row">
-    <a class="brand" href="/"><img src="/img/icon128.png" alt="" width="32" height="32" /> Dweller</a>
+    <a class="brand" href="/"><span class="mark"><img src="/img/icon128.png" alt="" width="28" height="28" /></span>Dweller</a>
     <span class="grow"></span>
     <nav class="links" aria-label="Main">
+      <a class="text" href="#features">Features</a>
+      <a class="text" href="#safety">Safety</a>
       <a class="text" href="/about/">About</a>
       <a class="btn primary small" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Add to Chrome</a>
     </nav>
     <details class="menu">
       <summary aria-label="Menu"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
       <nav class="menu-panel" aria-label="Menu">
+        <a href="#features">Features</a>
+        <a href="#safety">Safety</a>
         <a href="/about/">About</a>
       </nav>
     </details>
@@ -59,39 +64,36 @@
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Free Chrome extension for Veeva Vault admins</span>
-      <h1>No new tab.<br>No second login.<br><span class="g">No Postman.</span></h1>
-      <p class="sub">Dweller is a VQL workbench that opens right on your Vault page. Autocomplete that knows your vault, every page of results, and Excel exports with record names instead of IDs.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Add to Chrome. It's free
-        </a>
-        <a class="btn ghost" href="#tour">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          Watch the tour
-        </a>
-      </div>
-      <ul class="trust">
-        <li><span class="dot">●</span> <b>Nothing leaves your browser</b></li>
-        <li>No account</li>
-        <li>Read-only by default</li>
-        <li>Source on GitHub</li>
-      </ul>
-      <p class="mobile-note">On your phone? Dweller runs in Chrome on your computer. <button type="button" data-share>Send yourself the link</button></p>
+<section class="wrap hero">
+  <div class="copy">
+    <span class="tag">Free Chrome extension for Veeva Vault admins</span>
+    <h1>No new tab.<br>No second login.<br>No Postman.</h1>
+    <p class="sub">Dweller is a VQL workbench that opens right on your Vault page. Autocomplete that knows your vault, every page of results, and Excel exports with record names instead of IDs.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Add to Chrome. It's free
+      </a>
+      <a class="btn ghost" href="#tour">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>
+        Watch the tour
+      </a>
     </div>
-    <div class="shot">
-      <div class="chrome"><i></i><i></i><i></i></div>
-      <a class="zoom" href="/img/hero-panel.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/hero-panel.webp" alt="The Dweller panel open on a Veeva Vault page: a VQL query for approved documents and its results" width="1400" height="1145" fetchpriority="high" /></a>
-    </div>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nothing leaves your browser</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Read-only by default</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Source on GitHub</li>
+    </ul>
+    <p class="mobile-note">On your phone? Dweller runs in Chrome on your computer. <button type="button" data-share>Send yourself the link</button></p>
+  </div>
+  <div class="pic">
+    <div class="win"><div class="dots"><i></i><i></i><i></i></div><a class="zoom" href="/img/hero-panel.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/hero-panel.webp" alt="The Dweller panel open on a Veeva Vault page: a VQL query for approved documents and its results" width="1400" height="1145" fetchpriority="high" /></a></div>
   </div>
 </section>
 
-<div class="strip">
-  <div class="wrap row">
+<div class="wrap">
+  <div class="stats">
     <div class="stat"><div class="n">1 click</div><div class="l">from any Vault page</div></div>
     <div class="stat"><div class="n">Every page</div><div class="l">of results, to Excel</div></div>
     <div class="stat"><div class="n">Names, not IDs</div><div class="l">in tables and exports</div></div>
@@ -99,13 +101,15 @@
     <div class="stat"><div class="n">0 servers</div><div class="l">between you and Vault</div></div>
   </div>
 </div>
+</main>
+</div>
 
-<section class="tour" id="tour">
+<section class="band tour" id="tour">
   <div class="wrap">
     <span class="eyebrow">The tour</span>
     <h2>Forty seconds, start to finish</h2>
-    <p>From a query on the Vault page to picklist values and a document type's user fields. No sound needed.</p>
-    <div class="shot">
+    <p class="lead">From a query on the Vault page to picklist values and a document type's user fields. No sound needed.</p>
+    <div class="player">
       <video controls muted playsinline preload="none" poster="/video/tour-poster.webp" width="1920" height="1080" aria-label="Dweller product tour, 39 seconds, captions in the video">
         <source src="/video/dweller-tour.mp4" type="video/mp4" />
       </video>
@@ -113,41 +117,113 @@
   </div>
 </section>
 
-<section class="more">
+<section class="band features" id="features">
   <div class="wrap">
-    <h2>And the small things that add up</h2>
-    <div class="grid">
-      <div class="tile"><h3>Query this record</h3><p>On a document or object record page, one click writes the query for that record.</p></div>
-      <div class="tile"><h3>A full-window workbench</h3><p>Expand the panel into its own tab with query tabs, a data model side panel and a row drawer.</p></div>
-      <div class="tile"><h3>Data model browser</h3><p>Fields, lookups and children of any object. Insert one field, or all of them at once.</p></div>
-      <div class="tile"><h3>Loads by itself</h3><p>The data model and document types fill in the background, slowly enough to respect Vault's API limits.</p></div>
-      <div class="tile"><h3>Knows what you can read</h3><p>Fields your account can't read, or that Vault won't query, stay out of autocomplete and out of "insert all fields".</p></div>
-      <div class="tile"><h3>Every vault you use</h3><p>Works on any vault you're signed in to. Cached metadata is kept per vault; saved queries go with you.</p></div>
+    <div class="intro">
+      <span class="eyebrow">Lorem ipsum</span>
+      <h2>Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+      <p class="lead">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore.</p>
+    </div>
+
+    <div class="split">
+      <div class="copy">
+        <span class="kicker">Lorem ipsum</span>
+        <h3>Lorem ipsum dolor sit amet</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+        <ul class="ticks">
+          <li>Duis aute irure dolor in reprehenderit</li>
+          <li>Excepteur sint occaecat cupidatat non proident</li>
+          <li>Sunt in culpa qui officia deserunt mollit</li>
+        </ul>
+      </div>
+      <div class="pic panel"><a class="zoom" href="/img/autocomplete.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/autocomplete.webp" alt="The Dweller panel suggesting fields from the vault while a VQL query is typed" width="1400" height="791" loading="lazy" /></a></div>
+    </div>
+
+    <div class="split rev">
+      <div class="copy">
+        <span class="kicker">Lorem ipsum</span>
+        <h3>Ut enim ad minim veniam</h3>
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+        <ul class="ticks">
+          <li>Neque porro quisquam est qui dolorem</li>
+          <li>Quis autem vel eum iure reprehenderit</li>
+          <li>At vero eos et accusamus et iusto odio</li>
+        </ul>
+      </div>
+      <div class="pic panel"><a class="zoom" href="/img/results.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/results.webp" alt="A results table in Dweller with every page of results loaded" width="1600" height="942" loading="lazy" /></a></div>
+    </div>
+
+    <div class="split">
+      <div class="copy">
+        <span class="kicker">Lorem ipsum</span>
+        <h3>Nam libero tempore cum soluta</h3>
+        <p>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.</p>
+        <ul class="ticks">
+          <li>Itaque earum rerum hic tenetur sapiente</li>
+          <li>Omnis voluptas assumenda est dolor</li>
+          <li>Similique sunt in culpa qui officia</li>
+        </ul>
+      </div>
+      <div class="pic panel"><a class="zoom" href="/img/doc-types.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/doc-types.webp" alt="Document counts by type in Dweller" width="1600" height="939" loading="lazy" /></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band safety" id="safety">
+  <div class="wrap">
+    <div class="split">
+      <div class="copy">
+        <span class="eyebrow">Lorem ipsum</span>
+        <h2>Lorem ipsum dolor. Sit amet consectetur.</h2>
+        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet, cras mattis consectetur purus.</p>
+      </div>
+      <div class="pic">
+        <div class="win"><div class="dots"><i></i><i></i><i></i></div><a class="zoom" href="/img/save-confirm.webp" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/img/save-confirm.webp" alt="The save confirmation dialog naming the vault, listing each change from old to new value, and asking for the vault name before a production save" width="1440" height="860" loading="lazy" /></a></div>
+      </div>
+    </div>
+    <div class="points">
+      <div>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h3>Lorem ipsum dolor</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </div>
+      <div>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+        <h3>Consectetur adipiscing</h3>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
+      <div>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></span>
+        <h3>Sed do eiusmod tempor</h3>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="closing">
   <div class="wrap">
+    <span class="mark"><img src="/img/icon128.png" alt="" width="48" height="48" /></span>
     <h2>Your next VQL query is one click away</h2>
     <p>Add Dweller to Chrome, open any Vault page, and click the icon.</p>
     <a class="btn primary" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       Add to Chrome. It's free
     </a>
   </div>
 </section>
-</main>
 
 <footer>
   <div class="wrap">
     <div class="row">
-      <a class="brand" href="/"><img src="/img/icon128.png" alt="" width="28" height="28" /> Dweller</a>
+      <a class="brand" href="/"><span class="mark"><img src="/img/icon128.png" alt="" width="24" height="24" /></span>Dweller</a>
       <span class="grow"></span>
-      <a class="text" href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Chrome Web Store</a>
-      <a class="text" href="/about/">About</a>
-      <a class="text" href="/privacy/">Privacy policy</a>
-      <a class="text" href="https://github.com/escadesupremo/dweller-extension">GitHub</a>
+      <nav aria-label="Footer">
+        <a href="https://chromewebstore.google.com/detail/dweller/jmclbgkfoiaeojmdkhlmlbbmedjdkhng?utm_source=getdweller.app">Chrome Web Store</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="https://github.com/escadesupremo/dweller-extension">GitHub</a>
+      </nav>
     </div>
     <p class="disc">Dweller is an independent tool, not affiliated with, endorsed by or sponsored by Veeva Systems Inc. "Veeva" and "Vault" are trademarks of their respective owner. Screenshots show a fictional demo vault.</p>
     <div class="cap">© 2026 Dweller · getdweller.app</div>
